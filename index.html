@@ -55,7 +55,7 @@
 <ol class="roles">
 <li><h3>Full-Stack Engineer, OneAvant</h3>
 <p class="meta">Contract · May 2025 – Present</p>
-<p>ERP and BI SaaS. Mostly backend and data-platform work in a large TypeScript monorepo: connectors and ETL, the warehouse, tenant isolation, performance and an AI assistant.</p>
+<p>ERP and BI SaaS. One of the first engineers on the BI product and its largest code contributor: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Much of my recent work was built in Claude Code sessions I directed.</p>
 <p><a href="#case-studies">Selected work at OneAvant</a></p></li>
 <li><h3>Full-Stack Developer, Bedayat</h3>
 <p class="meta">Part-time · Feb 2024 – Present</p>
@@ -84,9 +84,9 @@
 <div class="cs-cols">
 <div class="cs-main">
 <h4>Problem</h4>
-<p>One inventory-list endpoint caused most of the production temp-disk use and the &quot;disk full&quot; errors behind it. Its slow filters took seconds per call. Speeding up hot endpoints one at a time, with no method, is how behaviour changes without anyone noticing.</p>
+<p>One inventory-list endpoint was the main source of a production &quot;disk full&quot; incident, and its slow filters took seconds per call. Speeding up hot endpoints one at a time, with no method, is how behaviour changes without anyone noticing.</p>
 <h4>What I did</h4>
-<ul><li>Set up a repeatable five-step routine per endpoint: investigate real traffic, benchmark on a resource-capped stack, lock behaviour with contract tests, weigh the options, then implement.</li><li>Put every fix behind a feature flag that is off by default and falls back to the original query on any error, so rollback means turning the flag off.</li><li>Wrote contract tests that run in every flag mode, and mutation-checked them: deliberately broken code has to make them fail.</li><li>Rewrote the inventory filter as a page-first query, and removed repeated ledger lookups and extra requests from the issuing report.</li><li>On one endpoint the measurements said to leave it alone, so I recorded &quot;wait and re-measure&quot; instead of optimising for its own sake.</li></ul>
+<ul><li>Designed a repeatable five-step routine per endpoint (investigate real traffic, benchmark on a resource-capped stack, lock behaviour with contract tests, weigh the options, implement) and built it as Claude Code skills that I direct.</li><li>Put every fix behind a feature flag that is off by default and falls back to the original query on any error, so rollback means turning the flag off.</li><li>Wrote contract tests that run in every flag mode, and mutation-checked them: deliberately broken code has to make them fail.</li><li>Rewrote the inventory filter as a page-first query, and removed repeated ledger lookups and extra requests from the issuing report.</li><li>On one endpoint the measurements said to leave it alone, so I recorded &quot;wait and re-measure&quot; instead of optimising for its own sake.</li></ul>
 </div>
 <div class="cs-side">
 <div class="result">
@@ -146,12 +146,12 @@
 <h4>Problem</h4>
 <p>Connectors pull from point-of-sale, HR and accounting APIs into a per-tenant warehouse. Runs got stuck, retried forever, or re-pulled whole histories, which took days and pushed warehouse memory to its limit.</p>
 <h4>What I did</h4>
-<ul><li>Moved sync jobs onto Restate durable execution. Run records are reused across retries and keyed by invocation, so a run is idempotent.</li><li>Added a reconciler that closes stuck runs, and made terminal failures end as FAILED instead of retrying forever.</li><li>Built a user-facing &quot;Cancel sync&quot; that cancels and then kills the invocation, with audit logging, so nobody needs admin access to the engine.</li><li>Switched to incremental sync on an updated-at watermark, with a daily full refresh and bounded backfills.</li><li>Built 10+ connectors (Square, Stripe, SumUp and others) plus a Google Sheets source.</li></ul>
+<ul><li>Moved sync jobs onto Restate durable execution. Run records are reused across retries and keyed by invocation, so a run is idempotent.</li><li>Switched to incremental sync on an updated-at watermark, and skip unchanged tables without counting rows in the warehouse.</li><li>Streamed large exports in bounded batches and contained errors to one table, so a single bad table no longer fails the whole sync.</li><li>Built or extended 10+ connectors (Square, Stripe, Shopify, Deliverect and others), filling in refunds, disputes, fees and invoice lines.</li></ul>
 </div>
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
-<ul><li>One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</li><li>A runaway weekly full re-pull is now bounded to 35 days, with a manual full-history option.</li><li>Stuck runs close themselves, and failures are visible instead of silent retries.</li></ul>
+<ul><li>One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</li><li>A runaway weekly full re-pull is now bounded to 35 days, with a manual full-history option.</li><li>Bounded batch streaming fixed a heap out-of-memory crash in a large connector sync.</li></ul>
 </div>
 <h4>Stack</h4>
 <p class="stackline">TypeScript · Node.js · Restate · PostgreSQL · StarRocks · RabbitMQ</p>
@@ -183,8 +183,8 @@
 <h2 id="h-also">Also</h2>
 <ul class="plain">
 <li>Traced intermittent staging failures (&quot;unable to acquire a connection&quot;) to a process-global patch of the query builder that held on to a destroyed client, and wrote up the cause and the fix.</li>
-<li>Localized backend errors into 11 locales, so API errors reach users in their own language.</li>
-<li>Added Google Sheets as a BI data source: sign-in, a sheet picker, one table per tab, and a planner that copes with column changes.</li>
+<li>Connected Maya, the OpenAI-based assistant, to ERP, hospitality and finance data, with automatic databoard briefings and alerts it can create and manage itself.</li>
+<li>Worked across the stack on the BI product: a query editor with schema browsing, databoards with PDF export and email delivery, alerts by email and Slack, guided onboarding tours, and backend errors localized into 11 locales.</li>
 </ul>
 </section>
 <section id="projects" aria-labelledby="h-proj">
