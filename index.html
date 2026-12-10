@@ -35,8 +35,8 @@
 <section class="highlights" aria-labelledby="h-highlights">
 <h2 id="h-highlights">Highlights</h2>
 <ul data-check="highlights">
-<li><p class="num"><span class="nw">3.4–4.4 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">10–15 ms</span> <span class="tag">in benchmarks</span></p><p>Slow inventory filters in a multi-tenant ERP, after a page-first rewrite behind a feature flag.</p></li>
-<li><p class="num"><span class="nw">7.0</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">1.8 s</span> <span class="tag">in benchmarks</span></p><p>Database time for a 1,000-line issuing report, after removing repeated ledger lookups.</p></li>
+<li><p class="num"><span class="nw">~14.5 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">~22 ms</span> <span class="tag">production median</span></p><p>Median latency of a high-traffic inventory API (tens of thousands of calls a week), after a page-first rewrite behind a feature flag. It ended a disk-full incident.</p></li>
+<li><p class="num"><span class="nw">22–25 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">0.15–0.3 s</span> <span class="tag">production p90</span></p><p>p90 latency of a stock-snapshot endpoint, after adding a guard that skips empty work.</p></li>
 <li><p class="num"><span class="nw">3 days</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">6 h</span> <span class="tag">replay window</span></p><p>Replay window for one data connector, by cutting the repeated fetches made for each transaction.</p></li>
 </ul>
 </section>
@@ -55,7 +55,7 @@
 <ol class="roles">
 <li><h3>Full-Stack Engineer, OneAvant</h3>
 <p class="meta">Contract · May 2025 – Present</p>
-<p>ERP and BI SaaS. One of the first engineers on the BI product and its largest code contributor: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Much of my recent work was built in Claude Code sessions I directed.</p>
+<p>ERP and BI SaaS. One of the first engineers on the BI product and its largest code contributor: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Team of about 20 engineers. Much of my recent work was built in Claude Code sessions I directed.</p>
 <p><a href="#case-studies">Selected work at OneAvant</a></p></li>
 <li><h3>Full-Stack Developer, Bedayat</h3>
 <p class="meta">Part-time · Feb 2024 – Present</p>
@@ -91,7 +91,7 @@
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
-<ul><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="bm">in benchmarks</span></li><li>Report counts: 108–324 ms → 16–27 ms. <span class="bm">in benchmarks</span></li><li>A 1,000-line report: 1.94 → 1.19 s wall time and 7.0 → 1.8 s database time. <span class="bm">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
+<ul><li>Inventory API in production: median ~14.5 s → ~22 ms, p90 ~15.7 s → ~45 ms, and server time from 12–26 h a day to about 3 minutes.</li><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="bm">in benchmarks</span></li><li>A 1,000-line report: 1.94 → 1.19 s wall time and 7.0 → 1.8 s database time. <span class="bm">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
 </div>
 <h4>Stack</h4>
 <p class="stackline">TypeScript · Node.js · PostgreSQL · Feature flags · Contract tests · Mutation testing</p>
