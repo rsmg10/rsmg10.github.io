@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:">
 <meta name="color-scheme" content="light dark">
-<title>Radwan Gusbi · Senior Backend &amp; Data-Platform Engineer</title>
-<meta name="description" content="Senior Backend &amp; Data-Platform Engineer. TypeScript/Node, .NET, PostgreSQL, Distributed systems, Production AI features. Available now · open to remote full-time or B2B contract · EU/US hours overlap · rates on request.">
-<meta property="og:title" content="Radwan Gusbi · Senior Backend &amp; Data-Platform Engineer">
-<meta property="og:description" content="I make data systems correct, isolated and fast, and I prove it with tests and numbers.">
+<title>Radwan Gusbi · Backend Engineer</title>
+<meta name="description" content="Backend Engineer. TypeScript/Node, .NET, PostgreSQL, Data pipelines, Distributed systems. Available now · open to remote full-time or B2B contract · EU/US hours overlap · rates on request.">
+<meta property="og:title" content="Radwan Gusbi · Backend Engineer">
+<meta property="og:description" content="I build backend and data systems, and I check my work with tests and measurements.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -19,9 +19,9 @@
 <header class="hero">
 <p class="pill">Available now</p>
 <div class="idrow"><svg class="mono" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="27" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/><text x="28" y="35.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">RG</text></svg><h1 data-check="name">Radwan Gusbi</h1></div>
-<p class="title" data-check="title">Senior Backend &amp; Data-Platform Engineer</p>
-<p class="tagline" data-check="tagline">I make data systems correct, isolated and fast, and I prove it with tests and numbers.</p>
-<p class="stack" data-check="stack">TypeScript/Node · .NET · PostgreSQL · Distributed systems · Production AI features</p>
+<p class="title" data-check="title">Backend Engineer</p>
+<p class="tagline" data-check="tagline">I build backend and data systems, and I check my work with tests and measurements.</p>
+<p class="stack" data-check="stack">TypeScript/Node · .NET · PostgreSQL · Data pipelines · Distributed systems</p>
 <p class="where" data-check="location">Based in Tripoli, Libya (UTC+2). Remote. Hire me as a B2B contractor or through an employer of record; open to relocation with visa sponsorship.</p>
 <p class="avail" data-check="availability">Open to remote full-time or B2B contract · EU/US hours overlap · rates on request</p>
 <div class="actions">
@@ -80,7 +80,7 @@
 <li><a href="#cs-storage-leak">Object-storage leak investigation</a></li>
 <li><a href="#cs-durable-etl">Durable ETL and data connectors</a></li>
 <li><a href="#cs-ai-data-safety">AI agent data safety (Maya)</a></li>
-<li><a href="#cs-event-sourced-services">Event-sourced microservices for a fintech platform</a></li>
+<li><a href="#cs-event-sourced-services">Event-sourced microservices at a fintech</a></li>
 </ul></nav>
 <article id="cs-perf-sweep" class="card">
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
@@ -184,18 +184,18 @@
 </article>
 <article id="cs-event-sourced-services" class="card">
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">Anis Fintech</span></p>
-<h3>Event-sourced microservices for a fintech platform</h3>
+<h3>Event-sourced microservices at a fintech</h3>
 <div class="cs-cols">
 <div class="cs-main">
 <h4>Problem</h4>
-<p>A fintech platform was being split into many small .NET services, built by a small team at the same time. Without one shared shape, each service would solve persistence, messaging, ordering and testing its own way, and read models would drift from the data they describe.</p>
+<p>The platform was split into many small .NET services, built by a small team in parallel, so each new service needed the same solid starting point for persistence, messaging and tests.</p>
 <h4>What I did</h4>
-<ul><li>Designed the service template the team built on: a command service that stores every change as an ordered event, and a query service that builds its read model from those events.</li><li>Exposed commands and reads over gRPC with request validation and error-mapping interceptors, and kept handlers thin with MediatR.</li><li>Published events to Azure Service Bus with session-based delivery, so events for one entity are handled strictly in order while different entities run in parallel.</li><li>Added a rebuild path: a query service can replay the event history from the command side over gRPC and rebuild its read model from scratch.</li><li>Set a testing standard of fast in-memory tests plus live tests against fakes for the bus, and shipped each service with structured logging and a rolling Kubernetes deployment.</li></ul>
+<ul><li>Led a team of 3 developers and split the work so services could be built in parallel without stepping on each other.</li><li>Worked through the technical analysis with the team before each service, so everyone knew what was expected.</li><li>Set up the starting code for new services: commands stored as an ordered event stream in SQL Server, exposed over gRPC with request validation and error handling.</li><li>Published events to Azure Service Bus through an outbox, so a saved change and its event cannot drift apart.</li><li>Included in-memory and live tests, structured logging and a Kubernetes deployment file from the first commit.</li></ul>
 </div>
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
-<ul><li>Two teammates started their services from the template and shipped them on the same shape.</li><li>Read models can be rebuilt from events at any time, so a projection bug is fixed by replaying, not by patching data.</li><li>The pattern scaled to 15+ independent services, each with its own database.</li></ul>
+<ul><li>Teammates built features and the matching read-side services on top of that starting code, instead of each setting up their own.</li><li>The team built and ran 15+ independent services, each with its own database.</li></ul>
 </div>
 <h4>Stack</h4>
 <p class="stackline">C#/.NET · gRPC · Event sourcing · CQRS · Azure Service Bus · SQL Server · EF Core · MediatR · xUnit · Kubernetes</p>
