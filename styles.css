@@ -163,3 +163,43 @@ main{counter-reset:cs}
 .toc{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 1px 0 var(--border);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
 :target{scroll-margin-top:72px}
 }
+
+/* ---------- readability pass (result-first, compact studies, diagrams) ---------- */
+.stackline{font-family:var(--sans);font-size:.9375rem;font-weight:500;color:var(--text-2)}
+.sub-h{margin:48px 0 4px;font-size:1.125rem;color:var(--text-2)}
+.card.compact{padding:0;overflow:hidden}
+.card.compact summary{list-style:none;cursor:pointer;padding:20px 24px;display:block;min-height:44px}
+.card.compact summary::-webkit-details-marker{display:none}
+.card.compact summary h3{font-size:1.125rem}
+.cs-teaser{color:var(--text-2);margin-top:6px;max-width:70ch}
+.cs-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--accent);font-weight:600;font-size:.9375rem}
+.cs-more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s var(--ease)}
+details[open] .cs-more::after{transform:rotate(-135deg) translateY(-2px)}
+details[open] .cs-more{font-size:0}
+details[open] .cs-more::before{content:"Close";font-size:.9375rem}
+.card.compact details>.cs-cols{padding:0 24px 24px}
+.cs-side{margin-bottom:8px}
+.cs-side .result+h4,.cs-side .diagram+h4{margin-top:20px}
+.diagram{margin:16px 0 0}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font-size:.875rem;color:var(--muted);margin-top:6px}
+.dg-box{fill:var(--surface-2);stroke:var(--border-ui);stroke-width:1}
+.dg-box.dg-accent{fill:var(--accent-soft);stroke:var(--accent)}
+.dg-t{font:600 14px var(--sans);fill:var(--text)}
+.dg-n{font:500 14px var(--sans);fill:var(--muted)}
+.dg-a{stroke:var(--border-ui);stroke-width:1.5}
+.dg-head{fill:var(--border-ui)}
+.dg-block{stroke:#dc2626;stroke-dasharray:4 4}
+.dg-x{font:700 16px var(--sans);fill:#dc2626}
+.role-also{margin-top:10px}
+.role-also li{font-size:.9375rem}
+.public-code{margin:4px 0 12px;color:var(--text-2)}
+.public-code .eyebrow{margin-right:6px}
+.public-code a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (min-width:900px){
+.cs-cols{grid-template-columns:3fr 2fr}
+.cs-main{grid-column:1;grid-row:1}
+.cs-side{grid-column:2;grid-row:1;margin-bottom:0}
+.card.compact summary{padding:24px 36px}
+.card.compact details>.cs-cols{padding:0 36px 36px}
+}

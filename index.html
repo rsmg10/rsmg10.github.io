@@ -37,7 +37,7 @@
 <h2 id="h-highlights">Highlights</h2>
 <ul data-check="highlights">
 <li><p class="num"><span class="nw">~14.5 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">~22 ms</span> <span class="tag">production median</span></p><p>Median latency of a high-traffic inventory API (tens of thousands of calls a week), after a page-first rewrite behind a feature flag. It ended a disk-full incident.</p></li>
-<li><p class="num"><span class="nw">22–25 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">0.15–0.3 s</span> <span class="tag">production p90</span></p><p>p90 latency of a stock-snapshot endpoint, after adding a guard that skips empty work.</p></li>
+<li><p class="num"><span class="nw">15+</span> <span class="tag">team lead</span></p><p>Independent event-sourced .NET services, built and run with a team of 3 developers I led at Anis Fintech.</p></li>
 <li><p class="num"><span class="nw">3 days</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">6 h</span> <span class="tag">replay window</span></p><p>Replay window for one data connector, by cutting the repeated fetches made for each transaction.</p></li>
 </ul>
 </section>
@@ -58,6 +58,7 @@
 <li><h3>Full-Stack Engineer, OneAvant</h3>
 <p class="meta">Contract · May 2025 – Present</p>
 <p>ERP and BI SaaS. One of the first engineers on the BI product and its largest code contributor: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Team of about 20 engineers. Much of my recent work was built in Claude Code sessions I directed.</p>
+<ul class="plain role-also"><li>Traced intermittent staging failures (&quot;unable to acquire a connection&quot;) to a process-global patch of the query builder that held on to a destroyed client, and wrote up the cause and the fix.</li><li>Connected Maya, the OpenAI-based assistant, to ERP, hospitality and finance data, with automatic databoard briefings and alerts it can create and manage itself.</li><li>Worked across the stack on the BI product: a query editor with schema browsing, databoards with PDF export and email delivery, alerts by email and Slack, guided onboarding tours, and backend errors localized into 11 locales.</li></ul>
 <p><a href="#cs-perf-sweep">Selected work at OneAvant</a></p></li>
 <li><h3>Full-Stack Developer, Bedayat</h3>
 <p class="meta">Part-time · Feb 2024 – Present</p>
@@ -74,31 +75,24 @@
 </section>
 <section id="case-studies" aria-labelledby="h-cs">
 <h2 id="h-cs">Selected work</h2>
-<nav aria-label="Selected work"><ul class="jump">
-<li><a href="#cs-perf-sweep">API performance sweep behind feature flags</a></li>
-<li><a href="#cs-tenant-isolation">Warehouse tenant isolation and least privilege</a></li>
-<li><a href="#cs-storage-leak">Object-storage leak investigation</a></li>
-<li><a href="#cs-durable-etl">Durable ETL and data connectors</a></li>
-<li><a href="#cs-ai-data-safety">AI agent data safety (Maya)</a></li>
-<li><a href="#cs-event-sourced-services">Event-sourced microservices at a fintech</a></li>
-</ul></nav>
 <article id="cs-perf-sweep" class="card">
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>API performance sweep behind feature flags</h3>
 <div class="cs-cols">
+<div class="cs-side">
+<div class="result">
+<h4>Result</h4>
+<ul><li>Inventory API in production: median ~14.5 s → ~22 ms, p90 ~15.7 s → ~45 ms, and server time from 12–26 h a day to about 3 minutes.</li><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="bm">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
+</div>
+<figure class="diagram"><svg viewBox="0 0 400 150" role="img" aria-label="Each fix sits behind a flag and falls back to the original query"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="58" width="92" height="34" rx="7"/><text class="dg-t" x="46" y="79" text-anchor="middle">Request</text><line class="dg-a " x1="92" y1="75" x2="130" y2="75" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="132" y="58" width="108" height="34" rx="7"/><text class="dg-t" x="186" y="79" text-anchor="middle">Flag check</text><line class="dg-a " x1="240" y1="66" x2="286" y2="30" marker-end="url(#dg-head)"/><line class="dg-a " x1="240" y1="84" x2="286" y2="120" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="288" y="10" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="31" text-anchor="middle">New query</text><rect class="dg-box " x="288" y="104" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="125" text-anchor="middle">Original</text><text class="dg-n" x="262" y="34" text-anchor="end">on</text><text class="dg-n" x="262" y="140" text-anchor="end">off or error</text></svg><figcaption>Each fix sits behind a flag and falls back to the original query</figcaption></figure>
+<h4>Stack</h4>
+<p class="stackline">TypeScript · Node.js · PostgreSQL · Feature flags · Contract tests · Mutation testing</p>
+</div>
 <div class="cs-main">
 <h4>Problem</h4>
 <p>One inventory-list endpoint was the main source of a production &quot;disk full&quot; incident, and its slow filters took seconds per call. Speeding up hot endpoints one at a time, with no method, is how behaviour changes without anyone noticing.</p>
 <h4>What I did</h4>
-<ul><li>Designed a repeatable five-step routine per endpoint (investigate real traffic, benchmark on a resource-capped stack, lock behaviour with contract tests, weigh the options, implement) and built it as Claude Code skills that I direct.</li><li>Put every fix behind a feature flag that is off by default and falls back to the original query on any error, so rollback means turning the flag off.</li><li>Wrote contract tests that run in every flag mode, and mutation-checked them: deliberately broken code has to make them fail.</li><li>Rewrote the inventory filter as a page-first query, and removed repeated ledger lookups and extra requests from the issuing report.</li><li>On one endpoint the measurements said to leave it alone, so I recorded &quot;wait and re-measure&quot; instead of optimising for its own sake.</li></ul>
-</div>
-<div class="cs-side">
-<div class="result">
-<h4>Result</h4>
-<ul><li>Inventory API in production: median ~14.5 s → ~22 ms, p90 ~15.7 s → ~45 ms, and server time from 12–26 h a day to about 3 minutes.</li><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="bm">in benchmarks</span></li><li>A 1,000-line report: 1.94 → 1.19 s wall time and 7.0 → 1.8 s database time. <span class="bm">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
-</div>
-<h4>Stack</h4>
-<p class="stackline">TypeScript · Node.js · PostgreSQL · Feature flags · Contract tests · Mutation testing</p>
+<ul><li>Designed a repeatable five-step routine per endpoint (investigate real traffic, benchmark on a resource-capped stack, lock behaviour with contract tests, weigh the options, implement) and built it as Claude Code skills that I direct.</li><li>Put every fix behind a feature flag that is off by default and falls back to the original query on any error, so rollback means turning the flag off.</li><li>Rewrote the inventory filter as a page-first query, and removed repeated ledger lookups and extra requests from the issuing report.</li></ul>
 </div>
 </div>
 </article>
@@ -106,79 +100,20 @@
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>Warehouse tenant isolation and least privilege</h3>
 <div class="cs-cols">
-<div class="cs-main">
-<h4>Problem</h4>
-<p>A shared analytics warehouse serves many tenants, and the isolation between them should not depend on every query being well-behaved. A statement blocklist only stops what someone thought to list.</p>
-<h4>What I did</h4>
-<ul><li>Moved every tenant-facing SQL path onto its own least-privilege database user.</li><li>Replaced the blocklist with an allowlist: one SELECT statement, and nothing that reaches across databases or writes out.</li><li>Derived each tenant&#39;s credentials from a master secret so the system fails closed if it is missing, and wrote the rotation runbook.</li><li>Added an integration test with two tenants that proves neither can read the other, plus a lint rule that checks tenant context is set on requests.</li></ul>
-</div>
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
 <ul><li>Every tenant SQL path now runs as that tenant&#39;s own least-privilege user.</li><li>Isolation is enforced by a two-tenant integration test, not by convention.</li><li>Credentials fail closed and have a documented rotation procedure.</li></ul>
 </div>
+<figure class="diagram"><svg viewBox="0 0 400 190" role="img" aria-label="Each tenant reads only its own data, through its own database user"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="31" text-anchor="middle">Tenant A SQL</text><rect class="dg-box " x="0" y="110" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="131" text-anchor="middle">Tenant B SQL</text><line class="dg-a " x1="116" y1="27" x2="146" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="116" y1="127" x2="146" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="148" y="10" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="31" text-anchor="middle">User A</text><rect class="dg-box dg-accent" x="148" y="110" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="131" text-anchor="middle">User B</text><line class="dg-a " x1="248" y1="27" x2="290" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="248" y1="127" x2="290" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box " x="292" y="10" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="31" text-anchor="middle">Data A</text><rect class="dg-box " x="292" y="110" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="131" text-anchor="middle">Data B</text><line class="dg-a dg-block" x1="198" y1="46" x2="330" y2="108"/><text class="dg-x" x="270" y="84" text-anchor="middle">✕</text><text class="dg-n" x="200" y="178" text-anchor="middle">Only a single SELECT is allowed</text></svg><figcaption>Each tenant reads only its own data, through its own database user</figcaption></figure>
 <h4>Stack</h4>
 <p class="stackline">PostgreSQL · StarRocks · TypeScript · Integration testing · Secrets rotation</p>
 </div>
-</div>
-</article>
-<article id="cs-storage-leak" class="card">
-<p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
-<h3>Object-storage leak investigation</h3>
-<div class="cs-cols">
 <div class="cs-main">
 <h4>Problem</h4>
-<p>The object storage behind the analytics warehouse had grown to about 1000x the size of the live data, and it kept growing. Nobody knew whether it was a retention setting, a bug in our jobs or behaviour in the engine itself.</p>
+<p>A shared analytics warehouse serves many tenants, and the isolation between them should not depend on every query being well-behaved. A statement blocklist only stops what someone thought to list.</p>
 <h4>What I did</h4>
-<ul><li>Wrote a script that scanned the bucket and compared it with the catalog&#39;s live paths, to separate live data from orphans.</li><li>Lined up the cleanup rate with a pod restart, which pointed at the engine&#39;s cleanup behaviour and away from a configuration fault.</li><li>Traced the root cause to best-effort, non-retried directory removal after table drops, which a frequent table-rewrite job outran.</li><li>Kept a table of rejected hypotheses, including my own early wrong diagnosis, and marked what was proven and what was not.</li><li>Wrote a cleanup runbook with pre-flight checks, and an upgrade plan that says plainly the upgrade does not fix the leak.</li></ul>
-</div>
-<div class="cs-side">
-<div class="result">
-<h4>Result</h4>
-<ul><li>The cause of the ~1000x gap is diagnosed and documented, with evidence for each claim.</li><li>Two cleanup routes and a prevention list are written. The cleanup itself is still open.</li></ul>
-</div>
-<h4>Stack</h4>
-<p class="stackline">StarRocks · Object storage · Kubernetes · Root-cause analysis</p>
-</div>
-</div>
-</article>
-<article id="cs-durable-etl" class="card">
-<p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
-<h3>Durable ETL and data connectors</h3>
-<div class="cs-cols">
-<div class="cs-main">
-<h4>Problem</h4>
-<p>Connectors pull from point-of-sale, HR and accounting APIs into a per-tenant warehouse. Runs got stuck, retried forever, or re-pulled whole histories, which took days and pushed warehouse memory to its limit.</p>
-<h4>What I did</h4>
-<ul><li>Moved sync jobs onto Restate durable execution. Run records are reused across retries and keyed by invocation, so a run is idempotent.</li><li>Switched to incremental sync on an updated-at watermark, and skip unchanged tables without counting rows in the warehouse.</li><li>Streamed large exports in bounded batches and contained errors to one table, so a single bad table no longer fails the whole sync.</li><li>Built or extended 10+ connectors (Square, Stripe, Shopify, Deliverect and others), filling in refunds, disputes, fees and invoice lines.</li></ul>
-</div>
-<div class="cs-side">
-<div class="result">
-<h4>Result</h4>
-<ul><li>One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</li><li>A runaway weekly full re-pull is now bounded to 35 days, with a manual full-history option.</li><li>Bounded batch streaming fixed a heap out-of-memory crash in a large connector sync.</li></ul>
-</div>
-<h4>Stack</h4>
-<p class="stackline">TypeScript · Node.js · Restate · PostgreSQL · StarRocks · RabbitMQ</p>
-</div>
-</div>
-</article>
-<article id="cs-ai-data-safety" class="card">
-<p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
-<h3>AI agent data safety (Maya)</h3>
-<div class="cs-cols">
-<div class="cs-main">
-<h4>Problem</h4>
-<p>Maya turns a question in plain language into SQL inside a BI product. A model should not see raw sensitive values, and a prompt is not a control you can rely on to keep it that way.</p>
-<h4>What I did</h4>
-<ul><li>Classified every source table and wrote a per-column policy, with a name-pattern denylist as a backstop.</li><li>Applied masking inside Postgres, in the query that copies data out, so raw sensitive values never leave the database or reach the model.</li><li>Made the policy fail closed: a column nobody classified is not passed through.</li><li>Added a test that fails when a new table has no policy entry, so coverage cannot quietly lapse.</li><li>Wrote the decision record, including the options I rejected and why.</li></ul>
-</div>
-<div class="cs-side">
-<div class="result">
-<h4>Result</h4>
-<ul><li>Masking happens before data leaves Postgres, so the LLM never sees raw sensitive values.</li><li>A test fails when a new table has no policy entry, so coverage is enforced.</li><li>The first two phases are shipped; later phases are planned.</li></ul>
-</div>
-<h4>Stack</h4>
-<p class="stackline">PostgreSQL · TypeScript · OpenAI · Data masking · Policy-coverage tests</p>
+<ul><li>Moved every tenant-facing SQL path onto its own least-privilege database user.</li><li>Replaced the blocklist with an allowlist: one SELECT statement, and nothing that reaches across databases or writes out.</li><li>Added an integration test with two tenants that proves neither can read the other, plus a lint rule that checks tenant context is set on requests.</li></ul>
 </div>
 </div>
 </article>
@@ -186,51 +121,117 @@
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">Anis Fintech</span></p>
 <h3>Event-sourced microservices at a fintech</h3>
 <div class="cs-cols">
-<div class="cs-main">
-<h4>Problem</h4>
-<p>The platform was split into many small .NET services, built by a small team in parallel, so each new service needed the same solid starting point for persistence, messaging and tests.</p>
-<h4>What I did</h4>
-<ul><li>Led a team of 3 developers and split the work so services could be built in parallel without stepping on each other.</li><li>Worked through the technical analysis with the team before each service, so everyone knew what was expected.</li><li>Set up the starting code for new services: commands stored as an ordered event stream in SQL Server, exposed over gRPC with request validation and error handling.</li><li>Published events to Azure Service Bus through an outbox, so a saved change and its event cannot drift apart.</li><li>Included in-memory and live tests, structured logging and a Kubernetes deployment file from the first commit.</li></ul>
-</div>
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
 <ul><li>Teammates built features and the matching read-side services on top of that starting code, instead of each setting up their own.</li><li>The team built and ran 15+ independent services, each with its own database.</li></ul>
 </div>
+<figure class="diagram"><svg viewBox="0 0 400 180" role="img" aria-label="Commands become ordered events, published through an outbox to the read side"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="124" height="34" rx="7"/><text class="dg-t" x="62" y="31" text-anchor="middle">gRPC command</text><line class="dg-a " x1="124" y1="27" x2="150" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="152" y="10" width="128" height="34" rx="7"/><text class="dg-t" x="216" y="31" text-anchor="middle">Command service</text><line class="dg-a " x1="280" y1="27" x2="306" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="10" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="31" text-anchor="middle">Events</text><line class="dg-a " x1="354" y1="44" x2="354" y2="72" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="74" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="95" text-anchor="middle">Outbox</text><line class="dg-a " x1="308" y1="91" x2="270" y2="91" marker-end="url(#dg-head)"/><rect class="dg-box " x="152" y="74" width="116" height="34" rx="7"/><text class="dg-t" x="210" y="95" text-anchor="middle">Service Bus</text><line class="dg-a " x1="210" y1="108" x2="210" y2="134" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="140" y="136" width="140" height="34" rx="7"/><text class="dg-t" x="210" y="157" text-anchor="middle">Read model</text></svg><figcaption>Commands become ordered events, published through an outbox to the read side</figcaption></figure>
 <h4>Stack</h4>
 <p class="stackline">C#/.NET · gRPC · Event sourcing · CQRS · Azure Service Bus · SQL Server · EF Core · MediatR · xUnit · Kubernetes</p>
 </div>
+<div class="cs-main">
+<h4>Problem</h4>
+<p>The platform was split into many small .NET services, built by a small team in parallel, so each new service needed the same solid starting point for persistence, messaging and tests.</p>
+<h4>What I did</h4>
+<ul><li>Led a team of 3 developers and split the work so services could be built in parallel without stepping on each other.</li><li>Set up the starting code for new services: commands stored as an ordered event stream in SQL Server, exposed over gRPC with request validation, with in-memory and live tests from the first commit.</li><li>Published events to Azure Service Bus through an outbox, so a saved change and its event cannot drift apart.</li></ul>
+</div>
 </div>
 </article>
-</section>
-<section id="also" aria-labelledby="h-also">
-<h2 id="h-also">Also</h2>
-<ul class="plain">
-<li>Traced intermittent staging failures (&quot;unable to acquire a connection&quot;) to a process-global patch of the query builder that held on to a destroyed client, and wrote up the cause and the fix.</li>
-<li>Connected Maya, the OpenAI-based assistant, to ERP, hospitality and finance data, with automatic databoard briefings and alerts it can create and manage itself.</li>
-<li>Worked across the stack on the BI product: a query editor with schema browsing, databoards with PDF export and email delivery, alerts by email and Slack, guided onboarding tours, and backend errors localized into 11 locales.</li>
-</ul>
+<h3 class="sub-h">More case studies</h3>
+<article id="cs-storage-leak" class="card compact">
+<details>
+<summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
+<h3>Object-storage leak investigation</h3>
+<p class="cs-teaser">The cause of the ~1000x gap is diagnosed and documented, with evidence for each claim.</p>
+<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<div class="cs-cols">
+<div class="cs-side">
+<div class="result">
+<h4>Result</h4>
+<ul><li>The cause of the ~1000x gap is diagnosed and documented, with evidence for each claim.</li><li>Two cleanup routes and a prevention list are written. The cleanup itself is still open.</li></ul>
+</div>
+
+<h4>Stack</h4>
+<p class="stackline">StarRocks · Object storage · Kubernetes · Root-cause analysis</p>
+</div>
+<div class="cs-main">
+<h4>Problem</h4>
+<p>The object storage behind the analytics warehouse had grown to about 1000x the size of the live data, and it kept growing. Nobody knew whether it was a retention setting, a bug in our jobs or behaviour in the engine itself.</p>
+<h4>What I did</h4>
+<ul><li>Wrote a script that scanned the bucket and compared it with the catalog&#39;s live paths, to separate live data from orphans.</li><li>Lined up the cleanup rate with a pod restart, which pointed at the engine&#39;s cleanup behaviour and away from a configuration fault.</li><li>Traced the root cause to best-effort, non-retried directory removal after table drops, which a frequent table-rewrite job outran.</li><li>Kept a table of rejected hypotheses, including my own early wrong diagnosis, and marked what was proven and what was not.</li><li>Wrote a cleanup runbook with pre-flight checks, and an upgrade plan that says plainly the upgrade does not fix the leak.</li></ul>
+</div>
+</div>
+</details>
+</article>
+<article id="cs-durable-etl" class="card compact">
+<details>
+<summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
+<h3>Durable ETL and data connectors</h3>
+<p class="cs-teaser">One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</p>
+<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<div class="cs-cols">
+<div class="cs-side">
+<div class="result">
+<h4>Result</h4>
+<ul><li>One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</li><li>A runaway weekly full re-pull is now bounded to 35 days, with a manual full-history option.</li><li>Bounded batch streaming fixed a heap out-of-memory crash in a large connector sync.</li></ul>
+</div>
+
+<h4>Stack</h4>
+<p class="stackline">TypeScript · Node.js · Restate · PostgreSQL · StarRocks · RabbitMQ</p>
+</div>
+<div class="cs-main">
+<h4>Problem</h4>
+<p>Connectors pull from point-of-sale, HR and accounting APIs into a per-tenant warehouse. Runs got stuck, retried forever, or re-pulled whole histories, which took days and pushed warehouse memory to its limit.</p>
+<h4>What I did</h4>
+<ul><li>Moved sync jobs onto Restate durable execution. Run records are reused across retries and keyed by invocation, so a run is idempotent.</li><li>Switched to incremental sync on an updated-at watermark, and skip unchanged tables without counting rows in the warehouse.</li><li>Streamed large exports in bounded batches and contained errors to one table, so a single bad table no longer fails the whole sync.</li><li>Built or extended 10+ connectors (Square, Stripe, Shopify, Deliverect and others), filling in refunds, disputes, fees and invoice lines.</li></ul>
+</div>
+</div>
+</details>
+</article>
+<article id="cs-ai-data-safety" class="card compact">
+<details>
+<summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
+<h3>AI agent data safety (Maya)</h3>
+<p class="cs-teaser">Masking happens before data leaves Postgres, so the LLM never sees raw sensitive values.</p>
+<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<div class="cs-cols">
+<div class="cs-side">
+<div class="result">
+<h4>Result</h4>
+<ul><li>Masking happens before data leaves Postgres, so the LLM never sees raw sensitive values.</li><li>A test fails when a new table has no policy entry, so coverage is enforced.</li><li>The first two phases are shipped; later phases are planned.</li></ul>
+</div>
+
+<h4>Stack</h4>
+<p class="stackline">PostgreSQL · TypeScript · OpenAI · Data masking · Policy-coverage tests</p>
+</div>
+<div class="cs-main">
+<h4>Problem</h4>
+<p>Maya turns a question in plain language into SQL inside a BI product. A model should not see raw sensitive values, and a prompt is not a control you can rely on to keep it that way.</p>
+<h4>What I did</h4>
+<ul><li>Classified every source table and wrote a per-column policy, with a name-pattern denylist as a backstop.</li><li>Applied masking inside Postgres, in the query that copies data out, so raw sensitive values never leave the database or reach the model.</li><li>Made the policy fail closed: a column nobody classified is not passed through.</li><li>Added a test that fails when a new table has no policy entry, so coverage cannot quietly lapse.</li><li>Wrote the decision record, including the options I rejected and why.</li></ul>
+</div>
+</div>
+</details>
+</article>
 </section>
 <section id="projects" aria-labelledby="h-proj">
 <h2 id="h-proj">Side projects</h2>
 <ul class="projects">
 <li data-check="project"><h3>Chispa</h3>
 <p>A spaced-repetition Spanish app I built solo: vocabulary, conjugation, grammar and a tap-to-translate reader. It has an offline database that ships pre-seeded and migrates in place, a content pipeline, subscriptions behind a paywall, and CI that turns a tag into a signed release for a Play testing track.</p>
-<p><span class="badge">Description only</span></p>
 <p class="stackline">Flutter · SQLite · Python · CI/CD</p></li>
 <li data-check="project"><h3>Dentists</h3>
 <p>A multi-tenant clinic system with an Arabic, right-to-left UI. Postgres row-level security isolates tenants, the audit log is a tamper-evident hash chain, and there are two-factor sign-in, a permission matrix and an accessibility-tested interface.</p>
-<p><span class="badge">Description only</span></p>
 <p class="stackline">NestJS · PostgreSQL · React · Playwright</p></li>
 <li data-check="project"><h3>PhysioTrack</h3>
 <p>A physiotherapy centre system built end to end: treatment plans, sessions, home-exercise adherence, reminders over web push, and role-based logins.</p>
-<p><span class="badge">Description only</span></p>
 <p class="stackline">Next.js · React · SQLite · Docker</p></li>
 <li data-check="project"><h3>Sahara</h3>
 <p>A real-time multiplayer card game with hidden information. A pure rules engine validates every action, each player gets their own projection of the state, and tests fail if anything private leaks into it.</p>
-<p><span class="badge">Description only</span></p>
 <p class="stackline">TypeScript · Colyseus · Vue</p></li>
 </ul>
+<p class="public-code"><span class="eyebrow">Public code</span> <a href="https://github.com/rsmg10/Simple-loyalty">Simple-loyalty</a> · A digital stamp card for a café, with QR codes and a staff PIN. Next.js and Supabase Postgres.</p>
 <p class="meta">More: Pailbox: a Linux desktop explorer for object storage, in .NET, with resumable multipart uploads and presigned links. fulfillment-ai: a Telegram agent that turns product links into quotes, with tiered extraction and a provider-neutral LLM layer.</p>
 </section>
 <section id="skills" aria-labelledby="h-skills">
