@@ -6,14 +6,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:">
 <meta name="color-scheme" content="light dark">
 <title>Radwan Gusbi · Backend Engineer</title>
-<meta name="description" content="Backend Engineer. TypeScript/Node, .NET, PostgreSQL, Data pipelines, Distributed systems. Available now · open to remote full-time or B2B contract · EU/US hours overlap · rates on request.">
+<meta name="description" content="Backend Engineer. TypeScript/Node, .NET, PostgreSQL, Data pipelines, Distributed systems. Available now · open to remote full-time or B2B contract · rates on request.">
 <meta property="og:title" content="Radwan Gusbi · Backend Engineer">
 <meta property="og:description" content="I build backend and data systems, and I check my work with tests and measurements.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://rsmg10.github.io/">
+<meta property="og:image" content="https://rsmg10.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rsmg10.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Radwan Gusbi","jobTitle":"Backend Engineer","url":"https://rsmg10.github.io/","email":"mailto:radwan.gusbi@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tripoli","addressCountry":"LY"},"sameAs":["https://github.com/rsmg10","https://www.linkedin.com/in/radwan-gusbi"]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main-content">Skip to content</a>
 <div class="top wrap">
 <header class="hero">
@@ -21,9 +28,10 @@
 <div class="idrow"><svg class="mono" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="27" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/><text x="28" y="35.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">RG</text></svg><h1 data-check="name">Radwan Gusbi</h1></div>
 <p class="title" data-check="title">Backend Engineer</p>
 <p class="tagline" data-check="tagline">I build backend and data systems, and I check my work with tests and measurements.</p>
+<p class="level">About 4 years in backend software since 2022, including a year as team lead of 3 developers.</p>
 <p class="stack" data-check="stack">TypeScript/Node · .NET · PostgreSQL · Data pipelines · Distributed systems</p>
 <p class="where" data-check="location">Based in Tripoli, Libya (UTC+2). Remote. Hire me as a B2B contractor or through an employer of record; open to relocation with visa sponsorship.</p>
-<p class="avail" data-check="availability">Open to remote full-time or B2B contract · EU/US hours overlap · rates on request</p>
+<p class="avail" data-check="availability">Open to remote full-time or B2B contract · rates on request</p>
 <div class="actions">
 <a class="btn" data-check="cv-link" href="Radwan-Gusbi-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download CV (PDF)</a>
 <p class="contacts" data-check="contact">
@@ -36,9 +44,9 @@
 <section class="highlights" aria-labelledby="h-highlights">
 <h2 id="h-highlights">Highlights</h2>
 <ul data-check="highlights">
-<li><p class="num"><span class="nw">~14.5 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">~22 ms</span> <span class="tag">production median</span></p><p>Median latency of a high-traffic inventory API (tens of thousands of calls a week), after a page-first rewrite behind a feature flag. It ended a disk-full incident.</p></li>
-<li><p class="num"><span class="nw">15+</span> <span class="tag">team lead</span></p><p>Independent event-sourced .NET services, built and run with a team of 3 developers I led at Anis Fintech.</p></li>
-<li><p class="num"><span class="nw">3 days</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">6 h</span> <span class="tag">replay window</span></p><p>Replay window for one data connector, by cutting the repeated fetches made for each transaction.</p></li>
+<li class="has-link"><p class="num"><span class="nw">~14.5 s</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">~22 ms</span> <span class="tag ev-prod">production median</span></p><p>A busy inventory API made about 650 times faster in production. The fix also ended a disk-full incident.</p><a class="tile-link" href="#cs-perf-sweep">See the case study</a></li>
+<li class="has-link"><p class="num"><span class="nw">15+</span> <span class="tag ev-fact">team lead</span></p><p>Independent .NET services built and run at Anis Fintech, where I led a team of 3 developers.</p><a class="tile-link" href="#cs-event-sourced-services">See the case study</a></li>
+<li><p class="num"><span class="nw">3 days</span> <span class="arrow" aria-hidden="true">→</span><span class="sr"> to </span> <span class="nw">6 h</span> <span class="tag ev-fact">replay window</span></p><p>How far back one data connector re-reads, so it makes far fewer calls to the provider’s API.</p></li>
 </ul>
 </section>
 </div>
@@ -47,7 +55,7 @@
 <nav class="toc" aria-label="On this page"><ul>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#case-studies">Selected work</a></li>
-<li><a href="#projects">Projects</a></li>
+<li><a href="#projects">Side projects</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#education">Education</a></li>
 <li class="toc-cv"><a href="Radwan-Gusbi-CV.pdf" download>CV (PDF)</a></li>
@@ -57,7 +65,7 @@
 <ol class="roles">
 <li><h3>Full-Stack Engineer, OneAvant</h3>
 <p class="meta">Contract · May 2025 – Present</p>
-<p>ERP and BI SaaS. One of the first engineers on the BI product and its largest code contributor: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Team of about 20 engineers. Much of my recent work was built in Claude Code sessions I directed.</p>
+<p>ERP and BI SaaS. A full-stack title, mostly backend and data work. One of the first engineers on the BI product and its largest contributor by commits: connectors and ETL, the warehouse, tenant isolation and permissions, performance and an AI assistant. Team of about 20 engineers. Much of my recent work was built with Claude Code: I set the direction, reviewed the changes and ran the tests.</p>
 <ul class="plain role-also"><li>Traced intermittent staging failures (&quot;unable to acquire a connection&quot;) to a process-global patch of the query builder that held on to a destroyed client, and wrote up the cause and the fix.</li><li>Connected Maya, the OpenAI-based assistant, to ERP, hospitality and finance data, with automatic databoard briefings and alerts it can create and manage itself.</li><li>Worked across the stack on the BI product: a query editor with schema browsing, databoards with PDF export and email delivery, alerts by email and Slack, guided onboarding tours, and backend errors localized into 11 locales.</li></ul>
 <p><a href="#cs-perf-sweep">Selected work at OneAvant</a></p></li>
 <li><h3>Full-Stack Developer, Bedayat</h3>
@@ -75,6 +83,7 @@
 </section>
 <section id="case-studies" aria-labelledby="h-cs">
 <h2 id="h-cs">Selected work</h2>
+<p class="section-note">The code is private to my employers, so each figure says where it comes from: <span class="tag ev-prod">production</span> traces or <span class="tag ev-bench">in benchmarks</span>.</p>
 <article id="cs-perf-sweep" class="card">
 <p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>API performance sweep behind feature flags</h3>
@@ -82,9 +91,9 @@
 <div class="cs-side">
 <div class="result">
 <h4>Result</h4>
-<ul><li>Inventory API in production: median ~14.5 s → ~22 ms, p90 ~15.7 s → ~45 ms, and server time from 12–26 h a day to about 3 minutes.</li><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="bm">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
+<ul><li>Inventory API in production: median ~14.5 s → ~22 ms, p90 ~15.7 s → ~45 ms, and server time from 12–26 h a day to about 3 minutes.</li><li>Slow inventory filters: 3.4–4.4 s → 10–15 ms, with temp disk per call down to zero. <span class="tag ev-bench">in benchmarks</span></li><li>86 contract tests, and 6/6 injected mutations caught.</li></ul>
 </div>
-<figure class="diagram"><svg viewBox="0 0 400 150" role="img" aria-label="Each fix sits behind a flag and falls back to the original query"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="58" width="92" height="34" rx="7"/><text class="dg-t" x="46" y="79" text-anchor="middle">Request</text><line class="dg-a " x1="92" y1="75" x2="130" y2="75" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="132" y="58" width="108" height="34" rx="7"/><text class="dg-t" x="186" y="79" text-anchor="middle">Flag check</text><line class="dg-a " x1="240" y1="66" x2="286" y2="30" marker-end="url(#dg-head)"/><line class="dg-a " x1="240" y1="84" x2="286" y2="120" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="288" y="10" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="31" text-anchor="middle">New query</text><rect class="dg-box " x="288" y="104" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="125" text-anchor="middle">Original</text><text class="dg-n" x="262" y="34" text-anchor="end">on</text><text class="dg-n" x="262" y="140" text-anchor="end">off or error</text></svg><figcaption>Each fix sits behind a flag and falls back to the original query</figcaption></figure>
+<figure class="diagram" aria-labelledby="dg-cap-1"><svg viewBox="0 0 400 150" aria-hidden="true" focusable="false"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="58" width="92" height="34" rx="7"/><text class="dg-t" x="46" y="79" text-anchor="middle">Request</text><line class="dg-a " x1="92" y1="75" x2="130" y2="75" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="132" y="58" width="108" height="34" rx="7"/><text class="dg-t" x="186" y="79" text-anchor="middle">Flag check</text><line class="dg-a " x1="240" y1="66" x2="286" y2="30" marker-end="url(#dg-head)"/><line class="dg-a " x1="240" y1="84" x2="286" y2="120" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="288" y="10" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="31" text-anchor="middle">New query</text><rect class="dg-box " x="288" y="104" width="112" height="34" rx="7"/><text class="dg-t" x="344" y="125" text-anchor="middle">Original</text><text class="dg-n" x="262" y="34" text-anchor="end">on</text><text class="dg-n" x="262" y="140" text-anchor="end">off or error</text></svg><figcaption id="dg-cap-1">Each fix sits behind a flag and falls back to the original query</figcaption></figure>
 <h4>Stack</h4>
 <p class="stackline">TypeScript · Node.js · PostgreSQL · Feature flags · Contract tests · Mutation testing</p>
 </div>
@@ -105,7 +114,7 @@
 <h4>Result</h4>
 <ul><li>Every tenant SQL path now runs as that tenant&#39;s own least-privilege user.</li><li>Isolation is enforced by a two-tenant integration test, not by convention.</li><li>Credentials fail closed and have a documented rotation procedure.</li></ul>
 </div>
-<figure class="diagram"><svg viewBox="0 0 400 190" role="img" aria-label="Each tenant reads only its own data, through its own database user"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="31" text-anchor="middle">Tenant A SQL</text><rect class="dg-box " x="0" y="110" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="131" text-anchor="middle">Tenant B SQL</text><line class="dg-a " x1="116" y1="27" x2="146" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="116" y1="127" x2="146" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="148" y="10" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="31" text-anchor="middle">User A</text><rect class="dg-box dg-accent" x="148" y="110" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="131" text-anchor="middle">User B</text><line class="dg-a " x1="248" y1="27" x2="290" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="248" y1="127" x2="290" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box " x="292" y="10" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="31" text-anchor="middle">Data A</text><rect class="dg-box " x="292" y="110" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="131" text-anchor="middle">Data B</text><line class="dg-a dg-block" x1="198" y1="46" x2="330" y2="108"/><text class="dg-x" x="270" y="84" text-anchor="middle">✕</text><text class="dg-n" x="200" y="178" text-anchor="middle">Only a single SELECT is allowed</text></svg><figcaption>Each tenant reads only its own data, through its own database user</figcaption></figure>
+<figure class="diagram" aria-labelledby="dg-cap-2"><svg viewBox="0 0 400 190" aria-hidden="true" focusable="false"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="31" text-anchor="middle">Tenant A SQL</text><rect class="dg-box " x="0" y="110" width="116" height="34" rx="7"/><text class="dg-t" x="58" y="131" text-anchor="middle">Tenant B SQL</text><line class="dg-a " x1="116" y1="27" x2="146" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="116" y1="127" x2="146" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="148" y="10" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="31" text-anchor="middle">User A</text><rect class="dg-box dg-accent" x="148" y="110" width="100" height="34" rx="7"/><text class="dg-t" x="198" y="131" text-anchor="middle">User B</text><line class="dg-a " x1="248" y1="27" x2="290" y2="27" marker-end="url(#dg-head)"/><line class="dg-a " x1="248" y1="127" x2="290" y2="127" marker-end="url(#dg-head)"/><rect class="dg-box " x="292" y="10" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="31" text-anchor="middle">Data A</text><rect class="dg-box " x="292" y="110" width="108" height="34" rx="7"/><text class="dg-t" x="346" y="131" text-anchor="middle">Data B</text><line class="dg-a dg-block" x1="198" y1="46" x2="330" y2="108"/><text class="dg-x" x="270" y="84" text-anchor="middle">✕</text><text class="dg-n" x="200" y="178" text-anchor="middle">Only a single SELECT is allowed</text></svg><figcaption id="dg-cap-2">Each tenant reads only its own data, through its own database user</figcaption></figure>
 <h4>Stack</h4>
 <p class="stackline">PostgreSQL · StarRocks · TypeScript · Integration testing · Secrets rotation</p>
 </div>
@@ -126,7 +135,7 @@
 <h4>Result</h4>
 <ul><li>Teammates built features and the matching read-side services on top of that starting code, instead of each setting up their own.</li><li>The team built and ran 15+ independent services, each with its own database.</li></ul>
 </div>
-<figure class="diagram"><svg viewBox="0 0 400 180" role="img" aria-label="Commands become ordered events, published through an outbox to the read side"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="124" height="34" rx="7"/><text class="dg-t" x="62" y="31" text-anchor="middle">gRPC command</text><line class="dg-a " x1="124" y1="27" x2="150" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="152" y="10" width="128" height="34" rx="7"/><text class="dg-t" x="216" y="31" text-anchor="middle">Command service</text><line class="dg-a " x1="280" y1="27" x2="306" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="10" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="31" text-anchor="middle">Events</text><line class="dg-a " x1="354" y1="44" x2="354" y2="72" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="74" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="95" text-anchor="middle">Outbox</text><line class="dg-a " x1="308" y1="91" x2="270" y2="91" marker-end="url(#dg-head)"/><rect class="dg-box " x="152" y="74" width="116" height="34" rx="7"/><text class="dg-t" x="210" y="95" text-anchor="middle">Service Bus</text><line class="dg-a " x1="210" y1="108" x2="210" y2="134" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="140" y="136" width="140" height="34" rx="7"/><text class="dg-t" x="210" y="157" text-anchor="middle">Read model</text></svg><figcaption>Commands become ordered events, published through an outbox to the read side</figcaption></figure>
+<figure class="diagram" aria-labelledby="dg-cap-3"><svg viewBox="0 0 400 180" aria-hidden="true" focusable="false"><defs><marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><rect class="dg-box " x="0" y="10" width="124" height="34" rx="7"/><text class="dg-t" x="62" y="31" text-anchor="middle">gRPC command</text><line class="dg-a " x1="124" y1="27" x2="150" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="152" y="10" width="128" height="34" rx="7"/><text class="dg-t" x="216" y="31" text-anchor="middle">Command service</text><line class="dg-a " x1="280" y1="27" x2="306" y2="27" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="10" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="31" text-anchor="middle">Events</text><line class="dg-a " x1="354" y1="44" x2="354" y2="72" marker-end="url(#dg-head)"/><rect class="dg-box " x="308" y="74" width="92" height="34" rx="7"/><text class="dg-t" x="354" y="95" text-anchor="middle">Outbox</text><line class="dg-a " x1="308" y1="91" x2="270" y2="91" marker-end="url(#dg-head)"/><rect class="dg-box " x="152" y="74" width="116" height="34" rx="7"/><text class="dg-t" x="210" y="95" text-anchor="middle">Service Bus</text><line class="dg-a " x1="210" y1="108" x2="210" y2="134" marker-end="url(#dg-head)"/><rect class="dg-box dg-accent" x="140" y="136" width="140" height="34" rx="7"/><text class="dg-t" x="210" y="157" text-anchor="middle">Read model</text></svg><figcaption id="dg-cap-3">Commands become ordered events, published through an outbox to the read side</figcaption></figure>
 <h4>Stack</h4>
 <p class="stackline">C#/.NET · gRPC · Event sourcing · CQRS · Azure Service Bus · SQL Server · EF Core · MediatR · xUnit · Kubernetes</p>
 </div>
@@ -138,13 +147,13 @@
 </div>
 </div>
 </article>
-<h3 class="sub-h">More case studies</h3>
+<h3 class="sub-h">More selected work</h3>
 <article id="cs-storage-leak" class="card compact">
 <details>
 <summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>Object-storage leak investigation</h3>
 <p class="cs-teaser">The cause of the ~1000x gap is diagnosed and documented, with evidence for each claim.</p>
-<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<span class="cs-more" aria-hidden="true">Read the case study<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
 <div class="cs-cols">
 <div class="cs-side">
 <div class="result">
@@ -169,7 +178,7 @@
 <summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>Durable ETL and data connectors</h3>
 <p class="cs-teaser">One connector&#39;s replay window went from 3 days to 6 h. As a worked example, a shop with about 300 sales a day went from about 10,800 to about 300 API requests a day.</p>
-<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<span class="cs-more" aria-hidden="true">Read the case study<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
 <div class="cs-cols">
 <div class="cs-side">
 <div class="result">
@@ -194,7 +203,7 @@
 <summary><p class="cs-head"><span class="eyebrow cs-no">Case study </span><span class="cs-org">OneAvant</span></p>
 <h3>AI agent data safety (Maya)</h3>
 <p class="cs-teaser">Masking happens before data leaves Postgres, so the LLM never sees raw sensitive values.</p>
-<span class="cs-more" aria-hidden="true">Read the case study</span></summary>
+<span class="cs-more" aria-hidden="true">Read the case study<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
 <div class="cs-cols">
 <div class="cs-side">
 <div class="result">
@@ -236,8 +245,10 @@
 </section>
 <section id="skills" aria-labelledby="h-skills">
 <h2 id="h-skills">Skills</h2>
+<p class="stackline core">TypeScript · Node.js · PostgreSQL · C#/.NET · Distributed systems</p>
+<details class="more-skills">
+<summary>All skills by area</summary>
 <dl class="skills">
-<dt>Core</dt><dd><p class="stackline core">TypeScript · Node.js · PostgreSQL · C#/.NET · Distributed systems</p></dd>
 <dt>Languages and frameworks</dt><dd><p class="stackline">TypeScript · Node.js · C#/.NET · ASP.NET Core · EF Core · SQL · Python</p></dd>
 <dt>Data</dt><dd><p class="stackline">PostgreSQL · StarRocks · Redis · SQL Server · Query optimization · ETL / data pipelines</p></dd>
 <dt>Architecture and infrastructure</dt><dd><p class="stackline">Distributed systems · Microservices · Multi-tenant SaaS · REST APIs · Restate · RabbitMQ · Azure · Azure Service Bus · gRPC · CQRS · Event-driven architecture · Event sourcing · Kubernetes · Docker · CI/CD (GitHub Actions) · OpenTelemetry</p></dd>
@@ -245,6 +256,7 @@
 <dt>Frontend (secondary)</dt><dd><p class="stackline">Angular · Vue · Blazor · Flutter</p></dd>
 <dt>Practices</dt><dd><p class="stackline">Contract tests · Mutation testing · Benchmarking · Feature-flag rollouts · Technical documentation · AI-assisted engineering</p></dd>
 </dl>
+</details>
 </section>
 <section id="education" aria-labelledby="h-edu">
 <h2 id="h-edu">Education</h2>
@@ -256,13 +268,20 @@
 <div class="wrap">
 <footer aria-labelledby="h-contact">
 <h2 id="h-contact">Let’s talk</h2>
-<p class="meta">Available now · open to remote full-time or B2B contract · EU/US hours overlap · rates on request.</p>
+<ul class="terms">
+<li>I can start now. My part-time Bedayat role stays at a few hours a week, outside core hours.</li>
+<li>As a B2B contractor I invoice monthly.</li>
+<li>From UTC+2 I cover the full EU working day and about 4 hours of US Eastern.</li>
+</ul>
+<div class="actions">
+<a class="btn" href="Radwan-Gusbi-CV.pdf" download>Download CV (PDF)</a>
 <p class="contacts">
 <a href="mailto:radwan.gusbi@gmail.com">radwan.gusbi@gmail.com</a>
 <a href="https://github.com/rsmg10">GitHub</a>
 <a href="https://www.linkedin.com/in/radwan-gusbi">LinkedIn</a>
-<a href="Radwan-Gusbi-CV.pdf" download>CV (PDF)</a>
 </p>
+</div>
+<p class="meta foot-meta">Updated December 2026 · <a href="#top">Back to top</a></p>
 </footer>
 </div>
 </body>

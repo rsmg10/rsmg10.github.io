@@ -203,3 +203,43 @@ details[open] .cs-more::before{content:"Close";font-size:.9375rem}
 .card.compact summary{padding:24px 36px}
 .card.compact details>.cs-cols{padding:0 36px 36px}
 }
+
+/* ---------- trust pass (impeccable critique) ---------- */
+:root{--danger:#dc2626;--ev-prod:#166534;--ev-prod-soft:#e8f6ec;--ev-prod-line:#a7d8b5}
+@media (prefers-color-scheme:dark){:root{--danger:#f87171;--ev-prod:#4ade80;--ev-prod-soft:#10261a;--ev-prod-line:#1f5a34}}
+/* calmer surface: no decorative glow, no hover lift on things that aren't links */
+body{background:var(--bg)}
+.highlights li:hover,.card:hover,.projects>li:hover{transform:none;box-shadow:var(--shadow);border-color:var(--border)}
+.projects>li:hover{box-shadow:var(--shadow-sm)}
+/* evidence markers: the page's signature, one style per kind of proof */
+.tag.ev-prod{color:var(--ev-prod);background:var(--ev-prod-soft);border:1px solid var(--ev-prod-line)}
+.tag.ev-bench{color:var(--accent);background:var(--accent-soft);border:1px dashed var(--accent-line)}
+.tag.ev-fact{color:var(--text-2);background:var(--surface-2);border:1px solid var(--border)}
+.result .tag{font-size:.875rem;padding:0 6px;margin-left:2px}
+.section-note{color:var(--text-2);max-width:70ch;margin:-8px 0 8px;line-height:1.9}
+.section-note .tag{font-size:.875rem}
+.level{font-size:.9375rem;color:var(--text-2);font-weight:500}
+/* highlight tiles: whole tile reaches its case study through one real link */
+.highlights li.has-link{position:relative}
+.tile-link{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-weight:600;font-size:.9375rem;text-decoration:none}
+.tile-link::after{content:"";position:absolute;inset:0}
+.highlights li.has-link:hover{border-color:var(--accent-line)}
+.highlights li.has-link:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.tile-link:focus-visible{outline:none}
+/* compact case studies: real chevron, no glyph tricks */
+.cs-more::after,details[open] .cs-more::before{content:none}
+details[open] .cs-more{font-size:.9375rem}
+.cs-more svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+details[open] .cs-more svg{transform:rotate(180deg)}
+.dg-block{stroke:var(--danger)}
+.dg-x{fill:var(--danger)}
+/* skills: core first, the rest folded */
+#skills .stackline.core{font-size:1.0625rem}
+.more-skills{margin-top:12px}
+.more-skills summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
+/* close: working terms */
+.terms{list-style:none;padding:0;margin:8px 0 20px;display:grid;gap:8px;max-width:70ch}
+.terms li{padding-left:22px;position:relative;color:var(--text-2)}
+.terms li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ev-prod);border-bottom:2px solid var(--ev-prod);transform:rotate(-45deg)}
+.foot-meta{margin-top:20px}
+.foot-meta a{display:inline-flex;align-items:center;min-height:44px}
